@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function hasUser() { return signed() && exists(/databases/$(db)/documents/users/$(request.auth.uid)); }
+    function isCoach() { return hasUser() && me().role == 'coach'; }
+    function mine(k) { return hasUser() && me().kidId == k; }
+    function role(r) { return hasUser() && me().role == r; }
+    function chatOk(t) { return hasUser() && me().role != 'coach' && t == me().kidId + '_' + me().role; }
+
+    match /users/{id} {
+      allow read: if signed() && (id == request.auth.uid || isCoach());
+      allow create: if isCoach()
+        || (request.auth.uid == id && request.resource.data.role == 'parent'
+            && exists(/databases/$(db)/documents/invites/$(request.resource.data.inviteCode))
+            && get(/databases/$(db)/documents/invites/$(request.resource.data.inviteCode)).data.kidId == request.resource.data.kidId);
+    }
+    match /invites/{c} {
+      allow get: if true;
+      allow write: if isCoach();
+    }
+    match /kids/{k} {
+      allow read: if isCoach() || mine(k);
+      allow create, delete: if isCoach();
+      allow update: if isCoach()
+        || (role('child') && mine(k)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lv', 'pts', 'puz']));
+      match /reports/{r} {
+        allow read: if isCoach() || mine(k);
+        allow create: if isCoach() || (role('parent') && mine(k) && request.resource.data.st == 'wait');
+        allow update: if isCoach();
+        allow delete: if isCoach() || (role('parent') && mine(k) && resource.data.st == 'wait');
+      }
+    }
+    match /chats/{t}/msgs/{m} {
+      allow read: if isCoach() || chatOk(t);
+      allow create: if (isCoach() || chatOk(t))
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['text', 'image', 'voice'];
+    }
+  }
+}
