@@ -4,5 +4,7 @@ window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyA8WezoxWyOWVLLahTJJNGe_ePtrp6jVFg",
   authDomain: "bostan-hifz.firebaseapp.com",
   projectId: "bostan-hifz",
+  storageBucket: "bostan-hifz.firebasestorage.app",
+  messagingSenderId: "724177308896",
   appId: "1:724177308896:web:018edd394da64877bb1485"
 };
