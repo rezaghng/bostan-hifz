@@ -5,6 +5,9 @@
 <title>بوستان حفظ قرآن · جزء ۳۰</title>
 <meta name="claude:search" content="برنامه‌ی فارسی حفظ قرآن برای کودکان شامل تمام سوره‌های جزء ۳۰ با خط عثمان طه، ترجمه‌ی فارسی هر آیه، کارگاه حفظ با صوت، سه بازی (پازل کلمات، درگ و چیدن آیات، وصل کردن آیه به معنی)، باغ گل، تیک والد و تایید مربی.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f9d6e">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Lalezar&display=swap">
 <style>
 :root{--bg:#fdf4f3;--bg2:#eef8f1;--card:#fff;--ink:#14302a;--mute:#6a807a;--line:#eadfdc;--g:#0f9d6e;--gd:#0b6e4d;--gs:#e2f5ec;--pk:#e85d8a;--ps:#ffe3e8;--gold:#f2a516;--gl:#fff3d6;--nv:#12203a;--bad:#c4414b;
@@ -375,5 +378,6 @@ document.addEventListener("change",function(e){var t=e.target;if(t.id==="ci"&&t.
 setTimeout(function(){if(FB===undefined)document.getElementById("app").innerHTML='<div class="empty">بارگذاری Firebase ناموفق بود. اینترنت را بررسی کنید.</div>'},8000);
 if(FB!==undefined)boot();else addEventListener("fb-ready",boot);
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </body>
 </html>
